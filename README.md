@@ -8,6 +8,12 @@ An MIT-licensed wellness workspace for Fitness, Nutrition, Sleep, Skincare, and 
 
 **[Watch the full 53-second KAI trailer with sound](https://kai-studios-showcase.opkeshav1310.workers.dev/watch/companion/)**
 
+## Try the hosted demo
+
+**[Open the free KAI demo](https://kai-public-demo.opkeshav1310.workers.dev/sign-in.html?mode=register)**. Sign up with a regular email address and verify it to get started. No CAPTCHA or API key is required; temporary email addresses are blocked. The hosted demo limits chat to four attempts per account per UTC day and also has a shared daily cap.
+
+In the demo, submitted chat text and recent turns are sent to Groq to generate a reply. Saved board records stay in your browser and are not automatically sent to Groq. The hosted demo is separate from the local edition below, which doesn’t require an account.
+
 ## Run locally
 
 1. Download or clone this repository and install Node.js 20 or newer.
