@@ -2,6 +2,12 @@
 
 An MIT-licensed wellness workspace for Fitness, Nutrition, Sleep, Skincare, and Overall check-ins. This repository is the **single-user local edition**: no signup or hosted account is required.
 
+## Product showcase
+
+[![KAI trailer preview: pick a focus, review a workout, and choose a next step](https://kai-studios-showcase.opkeshav1310.workers.dev/watch/companion/readme-preview.gif)](https://kai-studios-showcase.opkeshav1310.workers.dev/watch/companion/)
+
+**[Watch the full 53-second KAI trailer with sound](https://kai-studios-showcase.opkeshav1310.workers.dev/watch/companion/)**
+
 ## Run locally
 
 1. Download or clone this repository and install Node.js 20 or newer.
