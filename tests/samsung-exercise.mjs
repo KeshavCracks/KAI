@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {parseSamsungExercise as parse,samsungFileName,samsungDemo} from '../public/js/samsung-exercise.mjs';
+const wide='\ufeffcom.samsung.shealth.exercise,1\r\ncom.samsung.health.exercise.start_time,time_offset,com.samsung.health.exercise.exercise_type,duration,distance,notes,datauuid,heartrate\r\n2025-03-01 23:50:00.000,UTC+0530,1001,1800000,2450,"x,y\r\nz",private-id,70\r\n2025-03-01 23:50:00.000,+05:30,1001,1800000,2450,duplicate,id,99\r\nno time,,1002,1500000,2220,foo,id,65\r\n2025-03-02 10:00:00.000,,9999,,,private,id,75';
+const result=parse(wide);assert.equal(result.rows.length,2);assert.equal(result.skipped,1);assert.equal(result.duplicates,1);const walk=result.rows.find(x=>x.label==='Walking');assert.equal(walk.day,'2025-03-02');assert.equal(walk.time,'05:20');assert.equal(walk.minutes,30);assert.equal(walk.km,2.45);assert.equal(result.rows[0].offset,null);assert.equal(result.rows[0].km,null);assert(!JSON.stringify(result).includes('private-id'));assert(!JSON.stringify(result).includes('heartrate'));
+assert.throws(()=>parse('steps,start_time\n130,2025-01-01 01:00:00'),/not a supported/);
+assert.throws(()=>parse('exercise_type,start_time\n1001,"not closed'),/unfinished/);
+assert.throws(()=>parse('exercise_type,start_time,start_time\n'),/repeated/);
+assert.equal(parse('exercise_type,start_time,end_time\n1001,2025-03-01 01:00:00,2025-03-01 01:00:00').skipped,1);
+assert.equal(parse('exercise_type,start_time\n1001,2025-02-30 01:00:00').skipped,1);
+assert.equal(samsungDemo().rows.length,2);assert(samsungFileName.test('com.samsung.shealth.exercise.20260101.csv'));assert(samsungFileName.test('com.samsung.health.exercise.20260101.csv'));assert(!samsungFileName.test('com.samsung.health.weight.20260101.csv'));assert(!samsungFileName.test('all.zip'));
+console.log('Samsung CSV: quoted fields, header variants, UTC conversion, dedupe, strict files, malformed rows and data minimization passed.');
