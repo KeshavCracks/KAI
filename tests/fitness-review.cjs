@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
  const b=await chromium.launch();try{
   const p=await b.newPage({viewport:{width:1280,height:820}}),network=[];p.setDefaultTimeout(6000);
   p.on('request',r=>{if(['fetch','xhr'].includes(r.resourceType()))network.push(r.url());});
-  await p.goto((process.env.KAI_APP_URL||'http://127.0.0.1:4190/')+'#fitness');
+  await p.goto((process.env.KAI_APP_URL||'http://127.0.0.1:4190/index.html')+'#fitness');
   const fit=p.locator('.fd'),chat=p.locator('.kai-chat'),button=name=>p.getByRole('button',{name,exact:true});
   const send=async text=>{await p.locator('#chat-message').fill(text);await button('Send message').click();};
   for(const [i,val] of ['gain','some',null,null,'3','gym','no'].entries()){if(val)await fit.locator(`[name=answer][value="${val}"]`).check();await button(i===6?'Open my dashboard':val?'Continue':'Skip for now').click();}

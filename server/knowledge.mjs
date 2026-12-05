@@ -10,7 +10,7 @@ export function config(env=process.env){
  if(provider==='groq'&&!keyShape.test(apiKey))throw Error('Set a valid GROQ_API_KEY server-side or use KAI_AI=off.');
  const model=provider==='ollama'?(env.KAI_OLLAMA_MODEL??'qwen2.5:3b'):'openai/gpt-oss-20b';
  if(!validModel.test(model))throw Error('Invalid KAI_OLLAMA_MODEL.');
- return {provider,apiKey,model};
+ return {provider,apiKey,model,boardContext:provider==='groq'&&env.KAI_GROQ_BOARD_CONTEXT==='on'};
 }
 export function select(plan,now=Date.now()){
  if(!isCurrent(now)||plan===null||typeof plan!=='object'||Object.keys(plan).sort().join(',')!=='depth,mode,topics'||!['brief','detail'].includes(plan.depth)||!['answer','relate'].includes(plan.mode))return null;

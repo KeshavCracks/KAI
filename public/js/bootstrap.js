@@ -1,2 +1,2 @@
-// The open-source edition is single-user and local.
-await import('./app.js?v=37');
+// Local standalone tools.
+await import('./app.js?v=51');

@@ -2,7 +2,10 @@
 const muscleNames={chest:'Chest',pec:'Chest',pecs:'Chest',bicep:'Biceps',biceps:'Biceps',tricep:'Triceps',triceps:'Triceps',shoulder:'Shoulders',shoulders:'Shoulders',delt:'Shoulders',delts:'Shoulders',back:'Back',lat:'Back',lats:'Back',legs:'Legs',leg:'Legs',quad:'Quads',quads:'Quads',hamstring:'Hamstrings',hamstrings:'Hamstrings',glute:'Glutes',glutes:'Glutes',calf:'Calves',calves:'Calves',core:'Core',abs:'Core',cardio:'Cardio / sport',arm:'Arms',arms:'Arms',forearm:'Forearms',forearms:'Forearms'};
 export const presets={Push:['Chest','Shoulders','Triceps'],Pull:['Back','Biceps'],Legs:['Legs'],'Full body':['Full body'],'Cardio / sport':['Cardio / sport']};
 const listWords=Object.keys(muscleNames).sort((a,b)=>b.length-a.length).join('|');
-const known=[[/\b(bench press|pec deck|chest press|cable fl(?:y|ies)|push[ -]?ups?)\b/i,'Chest'],[/\b(biceps? curls?|hammer curls?|preacher curls?|spider curls?)\b/i,'Biceps'],[/\b(pushdowns?|skull ?crushers?|triceps? extensions?)\b/i,'Triceps'],[/\b(overhead press|shoulder press|lateral raises?)\b/i,'Shoulders'],[/\b(lat pulldowns?|pull[ -]?ups?|barbell rows?|cable rows?|dumbbell rows?)\b/i,'Back'],[/\b(squats?|leg press|lunges?)\b/i,'Legs']];
+const known=[[/^(?:cycling|(?:indoor |outdoor )?(?:bike ride|biking)|treadmill (?:walk|run)|walking|jogging|swimming|running|jump rope)$/i,'Cardio / sport'],[/\b((?:bench|bemch) press|pec deck|chest press|chest fl(?:y|ies)|cable fl(?:y|ies)|push[ -]?ups?)\b/i,'Chest'],[/\b((?:beiceps?|biec(?:e)?ps?|biceps?) curls?|hammer curls?|preacher curls?|spider curls?)\b/i,'Biceps'],[/\b(pushdowns?|skull ?crushers?|triceps? extensions?)\b/i,'Triceps'],[/\b(overhead press|shoulder press|lateral raises?)\b/i,'Shoulders'],[/\b(lat pulldowns?|pull[ -]?ups?|barbell rows?|cable rows?|dumbbell rows?)\b/i,'Back'],[/\b(calf raises?|calf press(?:es)?)\b/i,'Calves'],[/\bleg extensions?\b/i,'Quads'],[/\b(?:leg|hamstring) curls?\b/i,'Hamstrings'],[/\b(?:wrist|forearms?) curls?\b/i,'Forearms'],[/\b(squats?|leg press|lunges?)\b/i,'Legs']];
+export const knownExerciseGroup=name=>known.find(([pattern])=>pattern.test(name))?.[1]??null;
+const subgroups={Legs:['Calves','Quads','Hamstrings','Glutes'],Arms:['Biceps','Triceps','Forearms']};
+export function groupsOverlap(a,b){return a===b||[a,b].some(g=>['Full body','Other'].includes(g))||subgroups[a]?.includes(b)===true;}
 const unique=x=>[...new Set(x)];
 export function focusFromText(input){
  const clean=input.trim().replace(/^(?:(?:yeah|yes)[,.! ]+)?(?:(?:i\s+)?(?:trained|worked|did|hit|focused on)\s+)?/i,'').replace(/\s+today[.!]?$/i,'').replace(/[.!]$/,'');
@@ -29,7 +32,7 @@ export function parseExerciseList(input,groups){
  const moves=chunks.map(item);
  // Uncertain prose, invalid or unresolved numerical formats need a clearer restatement.
  if(moves.some((x,i)=>!x.name||x.name.length>100||!/[a-z\p{L}]/iu.test(x.name)||/\d\s*[x×]\s*\d|\d\s*(?:sets?|reps?|kg|lbs?|mins?)\b|\b(?:maybe|not sure|don['’]t|didn['’]t|forgot)\b/i.test(x.name)||/^(?:no|not|without)\s/i.test(x.name)||/^\d+$/.test(chunks[i])))return null;
- for(const x of moves){if(x.group)continue;const hit=known.find(([pattern])=>pattern.test(x.name))?.[1];if(hit&&groups.includes(hit))x.group=hit;else if(groups.length===1&&!hit)x.group=groups[0];else if(groups.includes('Full body')&&hit)x.group=hit;else if(groups.length===1&&hit===groups[0])x.group=hit;}
+ for(const x of moves){if(x.group)continue;const hit=knownExerciseGroup(x.name);if(hit)x.group=hit;else if(groups.length===1)x.group=groups[0];}
  return moves;
 }
 export function parseExtraDetails(s){const x=item('Exercise '+s);return x.name==='Exercise'&&(x.sets!=null||x.reps!=null||x.load!=null||x.duration!=null)?x:null;}

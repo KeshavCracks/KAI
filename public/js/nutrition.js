@@ -37,7 +37,7 @@ function render({focus=true,step=false}={}){
  root.dataset.view=s.view;
  root.innerHTML=`${s.view==='cook'&&!s.cooked?'':head()}<div class="nut-body">${view[s.view]()}</div>`;
  s.animateStamp=false;
- if(focus){root.closest('.thread-scroll')?.scrollTo(0,0);root.querySelector(step?'[data-nut-step-title]':'[data-nut-title]')?.focus({preventScroll:true});}
+ if(focus){root.closest('.thread-scroll,.messages')?.scrollTo(0,0);root.querySelector(step?'[data-nut-step-title]':'[data-nut-title]')?.focus({preventScroll:true});}
 }
 function click(e){
  const button=e.target.closest('button[data-nut]');if(!button||button.disabled)return;
